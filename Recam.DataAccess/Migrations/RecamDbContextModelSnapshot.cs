@@ -47,6 +47,22 @@ namespace Recam.DataAccess.Migrations
                         .HasFilter("[NormalizedName] IS NOT NULL");
 
                     b.ToTable("AspNetRoles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "1",
+                            ConcurrencyStamp = "1",
+                            Name = "PhotographyCompany",
+                            NormalizedName = "PHOTOGRAPHYCOMPANY"
+                        },
+                        new
+                        {
+                            Id = "2",
+                            ConcurrencyStamp = "1",
+                            Name = "Agent",
+                            NormalizedName = "AGENT"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

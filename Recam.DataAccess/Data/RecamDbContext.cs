@@ -1,8 +1,10 @@
-using System.Runtime.InteropServices;
-using Microsoft.AspNetCore.Identity;
+
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Recam.Models.Entities;
+using Recam.Models.Constants;
+
+using Microsoft.AspNetCore.Identity;
 
 namespace Recam.DataAccess.Data;
 //dbcontext is to commect between database and code
@@ -64,6 +66,23 @@ public class RecamDbContext: IdentityDbContext<User>
             .WithMany(u => u.MediaAssets)
             .HasForeignKey(ma => ma.UserId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<IdentityRole>().HasData(
+            new IdentityRole
+            {
+                Id = "1",
+                Name = RoleNames.PhotographyCompany,
+                NormalizedName = "PHOTOGRAPHYCOMPANY",
+                ConcurrencyStamp = "1"
+            },
+            new IdentityRole
+            {
+                Id = "2",
+                Name = RoleNames.Agent,
+                NormalizedName = "AGENT",
+                ConcurrencyStamp = "1"
+            }
+        );
 
 
     }
